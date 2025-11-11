@@ -133,11 +133,8 @@ namespace PlatonicSolids
 
         private PointF ProjectAxonometric(Vector3 v, int width, int height, double scale)
         {
-            double angleX = Math.PI / 4;
-            double angleY = Math.PI / 4;
-
-            float x = (float)((v.X * Math.Cos(angleX) + v.Z * Math.Sin(angleX)) * scale + width / 2);
-            float y = (float)((v.Y * Math.Cos(angleY) - v.Z * Math.Sin(angleY)) * scale + height / 2);
+            float x = (float)(v.X * scale + width / 2);
+            float y = (float)(-v.Y * scale + height / 2);
             return new PointF(x, y);
         }
 
