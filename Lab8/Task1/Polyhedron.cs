@@ -7,36 +7,11 @@ namespace PlatonicSolids
     {
         public List<Vector3> Vertices { get; }
         public List<Polygon> Polygons { get; }
-        public List<Vector3> Normals { get; private set; }
 
         public Polyhedron(List<Vector3> vertices, List<Polygon> polygons)
         {
             Vertices = vertices;
             Polygons = polygons;
-            CalculateNormals();
-        }
-
-        private void CalculateNormals()
-        {
-            Normals = new List<Vector3>();
-            foreach (var polygon in Polygons)
-            {
-                if (polygon.Indices.Length < 3)
-                {
-                    Normals.Add(new Vector3(0, 0, 0));
-                    continue;
-                }
-
-                Vector3 v1 = Vertices[polygon.Indices[0]];
-                Vector3 v2 = Vertices[polygon.Indices[1]];
-                Vector3 v3 = Vertices[polygon.Indices[2]];
-
-                Vector3 edge1 = v2 - v1;
-                Vector3 edge2 = v3 - v1;
-
-                Vector3 normal = edge1.Cross(edge2).Normalize();
-                Normals.Add(normal);
-            }
         }
 
         public static Polyhedron CreateTetrahedron()
@@ -76,12 +51,12 @@ namespace PlatonicSolids
 
             var polygons = new List<Polygon>
             {
-                new Polygon(new[] {3, 2, 1, 0}),
-                new Polygon(new[] {4, 5, 6, 7}),
-                new Polygon(new[] {0, 1, 5, 4}),
-                new Polygon(new[] {2, 3, 7, 6}),
-                new Polygon(new[] {1, 2, 6, 5}),
-                new Polygon(new[] {0, 4, 7, 3})
+                new Polygon(new[] {0, 1, 2, 3}),
+                new Polygon(new[] {4, 7, 6, 5}),
+                new Polygon(new[] {0, 4, 5, 1}),
+                new Polygon(new[] {2, 6, 7, 3}),
+                new Polygon(new[] {0, 3, 7, 4}),
+                new Polygon(new[] {1, 5, 6, 2})
             };
 
             return new Polyhedron(vertices, polygons);
@@ -91,17 +66,24 @@ namespace PlatonicSolids
         {
             var vertices = new List<Vector3>
             {
-                new Vector3(1, 0, 0), new Vector3(-1, 0, 0),
-                new Vector3(0, 1, 0), new Vector3(0, -1, 0),
-                new Vector3(0, 0, 1), new Vector3(0, 0, -1)
+                new Vector3(1, 0, 0),
+                new Vector3(-1, 0, 0),
+                new Vector3(0, 1, 0),
+                new Vector3(0, -1, 0),
+                new Vector3(0, 0, 1),
+                new Vector3(0, 0, -1)
             };
 
             var polygons = new List<Polygon>
             {
-                new Polygon(new[] {0, 4, 2}), new Polygon(new[] {0, 2, 5}),
-                new Polygon(new[] {0, 5, 3}), new Polygon(new[] {0, 3, 4}),
-                new Polygon(new[] {1, 2, 4}), new Polygon(new[] {1, 5, 2}),
-                new Polygon(new[] {1, 3, 5}), new Polygon(new[] {1, 4, 3})
+                new Polygon(new[] {4, 0, 2}),
+                new Polygon(new[] {4, 2, 1}),
+                new Polygon(new[] {4, 1, 3}),
+                new Polygon(new[] {4, 3, 0}),
+                new Polygon(new[] {5, 2, 0}),
+                new Polygon(new[] {5, 0, 3}),
+                new Polygon(new[] {5, 3, 1}),
+                new Polygon(new[] {5, 1, 2})
             };
 
             return new Polyhedron(vertices, polygons);
@@ -150,15 +132,20 @@ namespace PlatonicSolids
                 new Polygon(new[] {0, 12, 1, 17, 16}),
                 new Polygon(new[] {0, 16, 2, 10, 8}),
                 new Polygon(new[] {0, 8, 4, 14, 12}),
-                new Polygon(new[] {1, 13, 3, 11, 17}),
-                new Polygon(new[] {2, 16, 17, 11, 3}),
-                new Polygon(new[] {2, 3, 15, 6, 10}),
-                new Polygon(new[] {4, 8, 10, 6, 18}),
+
+                new Polygon(new[] {1, 9, 5, 14, 12}),
+                new Polygon(new[] {1, 17, 3, 11, 9}),
+
+                new Polygon(new[] {2, 13, 3, 17, 16}),
+                new Polygon(new[] {2, 10, 6, 15, 13}),
+
+                new Polygon(new[] {3, 11, 7, 15, 13}),
+
+                new Polygon(new[] {4, 18, 6, 10, 8}),
                 new Polygon(new[] {4, 14, 5, 19, 18}),
-                new Polygon(new[] {5, 14, 12, 1, 9}),
-                new Polygon(new[] {5, 9, 7, 19, 11}),
-                new Polygon(new[] {6, 15, 7, 19, 18}),
-                new Polygon(new[] {7, 15, 3, 13, 9})
+
+                new Polygon(new[] {5, 9, 11, 7, 19}),
+                new Polygon(new[] {6, 18, 19, 7, 15})
             };
 
             return new Polyhedron(vertices, polygons);

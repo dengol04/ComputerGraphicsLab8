@@ -14,30 +14,5 @@ namespace PlatonicSolids
             Y = y;
             Z = z;
         }
-
-        public static Vector3 operator -(Vector3 v1, Vector3 v2)
-        {
-            return new Vector3(v1.X - v2.X, v1.Y - v2.Y, v1.Z - v2.Z);
-        }
-
-        public double Dot(Vector3 other)
-        {
-            return X * other.X + Y * other.Y + Z * other.Z;
-        }
-
-        public Vector3 Cross(Vector3 other)
-        {
-            double newX = Y * other.Z - Z * other.Y;
-            double newY = Z * other.X - X * other.Z;
-            double newZ = X * other.Y - Y * other.X;
-            return new Vector3(newX, newY, newZ);
-        }
-
-        public Vector3 Normalize()
-        {
-            double length = Math.Sqrt(X * X + Y * Y + Z * Z);
-            if (length == 0) return new Vector3(0, 0, 0);
-            return new Vector3(X / length, Y / length, Z / length);
-        }
     }
 }

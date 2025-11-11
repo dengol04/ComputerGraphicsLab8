@@ -35,7 +35,7 @@ namespace PlatonicSolids
                                 double.TryParse(parts[2], NumberStyles.Any, CultureInfo.InvariantCulture, out double y) &&
                                 double.TryParse(parts[3], NumberStyles.Any, CultureInfo.InvariantCulture, out double z))
                             {
-                                vertices.Add(new Vector3(x, y, z));
+                                vertices.Add(new Vector3(x, -y, z));
                             }
                         }
                         else if (parts[0] == "f" && parts.Length >= 4)
@@ -43,20 +43,17 @@ namespace PlatonicSolids
                             var indices = new List<int>();
                             for (int i = 1; i < parts.Length; i++)
                             {
-                                string part = parts[i];
-                                int index = 0;
-                                int slashIndex = part.IndexOf('/');
+                                string indexPart = parts[i].Split('/')[0];
 
-                                if (slashIndex != -1)
+                                if (int.TryParse(indexPart, out int oneBasedIndex))
                                 {
-                                    part = part.Substring(0, slashIndex);
-                                }
-
-                                if (int.TryParse(part, out index))
-                                {
-                                    indices.Add(index - 1);
+                                    if (oneBasedIndex > 0)
+                                    {
+                                        indices.Add(oneBasedIndex - 1);
+                                    }
                                 }
                             }
+
                             if (indices.Count >= 3)
                             {
                                 polygons.Add(new Polygon(indices.ToArray()));
@@ -67,26 +64,31 @@ namespace PlatonicSolids
             }
             catch (Exception ex)
             {
-                throw new Exception("Ошибка при чтении OBJ файла: " + ex.Message);
+                throw new Exception("Ошибка при загрузке OBJ файла: " + ex.Message);
             }
 
-            if (!vertices.Any() || !polygons.Any())
+            if (vertices.Count == 0)
             {
-                throw new Exception("Файл OBJ не содержит данных о вершинах или гранях.");
+                throw new Exception("OBJ файл не содержит вершин.");
             }
 
             double minX = vertices.Min(v => v.X);
-            double minY = vertices.Min(v => v.Y);
-            double minZ = vertices.Min(v => v.Z);
             double maxX = vertices.Max(v => v.X);
+            double minY = vertices.Min(v => v.Y);
             double maxY = vertices.Max(v => v.Y);
+            double minZ = vertices.Min(v => v.Z);
             double maxZ = vertices.Max(v => v.Z);
 
             double centerX = (minX + maxX) / 2.0;
             double centerY = (minY + maxY) / 2.0;
             double centerZ = (minZ + maxZ) / 2.0;
 
-            double maxDimension = Math.Max(maxX - minX, Math.Max(maxY - minY, maxZ - minZ));
+            double scaleX = maxX - minX;
+            double scaleY = maxY - minY;
+            double scaleZ = maxZ - minZ;
+
+            double maxDimension = Math.Max(scaleX, Math.Max(scaleY, scaleZ));
+
             double targetSize = 2.0;
             double scaleFactor = targetSize / maxDimension;
 
