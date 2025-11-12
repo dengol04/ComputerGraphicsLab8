@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 
 namespace PlatonicSolids
 {
@@ -12,6 +13,12 @@ namespace PlatonicSolids
         {
             Vertices = vertices;
             Polygons = polygons;
+
+            Random rand = new Random();
+            foreach (var poly in Polygons)
+            {
+                poly.Color = Color.FromArgb(rand.Next(100, 256), rand.Next(100, 256), rand.Next(100, 256));
+            }
         }
 
         public static Polyhedron CreateTetrahedron()
